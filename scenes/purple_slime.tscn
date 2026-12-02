@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://y4tn2fpakn3m" path="res://assets/sprites/slime_purple.png" id="1_tex"]
+[ext_resource type="Script" path="res://scripts/purple_slime.gd" id="2_script"]
+[ext_resource type="PackedScene" uid="uid://davxulair0i2e" path="res://killzone.tscn" id="3_kill"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0"]
+atlas = ExtResource("1_tex")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("1_tex")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2"]
+atlas = ExtResource("1_tex")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3"]
+atlas = ExtResource("1_tex")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hop"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(14, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hit"]
+size = Vector2(16, 14)
+
+[node name="PurpleSlime" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("2_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -12)
+sprite_frames = SubResource("SpriteFrames_hop")
+autoplay = "default"
+
+[node name="Killzone" parent="." instance=ExtResource("3_kill")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone"]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_hit")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="WallRight" type="RayCast2D" parent="."]
+position = Vector2(0, -8)
+target_position = Vector2(14, 0)
+collide_with_areas = false
+
+[node name="WallLeft" type="RayCast2D" parent="."]
+position = Vector2(0, -8)
+target_position = Vector2(-14, 0)
+collide_with_areas = false
+
+[node name="FloorRight" type="RayCast2D" parent="."]
+position = Vector2(12, -10)
+target_position = Vector2(0, 22)
+collide_with_areas = false
+
+[node name="FloorLeft" type="RayCast2D" parent="."]
+position = Vector2(-12, -10)
+target_position = Vector2(0, 22)
+collide_with_areas = false

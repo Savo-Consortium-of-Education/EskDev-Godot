@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/goal.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://cjsngpn7fdiko" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="2_font"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_goal"]
+size = Vector2(96, 84)
+
+[node name="Goal" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_script")
+
+[node name="Pole" type="Polygon2D" parent="."]
+color = Color(0.36, 0.22, 0.12, 1)
+polygon = PackedVector2Array(-2, 0, 2, 0, 2, -56, -2, -56)
+
+[node name="FlagPivot" type="Node2D" parent="."]
+position = Vector2(2, -54)
+
+[node name="Flag" type="Polygon2D" parent="FlagPivot"]
+color = Color(0.98, 0.78, 0.18, 1)
+polygon = PackedVector2Array(0, 0, 22, 7, 0, 14)
+
+[node name="Sign" type="Label" parent="."]
+offset_left = -32.0
+offset_top = -78.0
+offset_right = 32.0
+offset_bottom = -60.0
+theme_override_colors/font_color = Color(0.12, 0.1, 0.08, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 8
+text = "MAALI"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -40)
+shape = SubResource("RectangleShape2D_goal")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

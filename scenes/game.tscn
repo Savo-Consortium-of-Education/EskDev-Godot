@@ -8,6 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://c0ffmepca1ik6" path="res://scenes/coin.tscn" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://davxulair0i2e" path="res://killzone.tscn" id="5_iywne"]
 [ext_resource type="PackedScene" uid="uid://c7bswc5qk0os2" path="res://scenes/slime.tscn" id="6_p57ef"]
+[ext_resource type="PackedScene" path="res://scenes/purple_slime.tscn" id="7_purple"]
+[ext_resource type="PackedScene" path="res://scenes/goal.tscn" id="8_goal"]
+[ext_resource type="AudioStream" uid="uid://cvr2un6h3ojxr" path="res://assets/sounds/power_up.wav" id="9_win"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
 texture = ExtResource("2_yqjtg")
@@ -286,22 +289,104 @@ _data = {
 &"move3": SubResource("Animation_gee14")
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_win"]
+bg_color = Color(0.1, 0.15, 0.26, 0.96)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.98, 0.82, 0.28, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [node name="game" type="Node2D" unique_id=1262767164]
 
 [node name="GameManager" type="Node" parent="." unique_id=179671115]
 unique_name_in_owner = true
 script = ExtResource("1_u5sy4")
 
-[node name="ScoreLabel" type="Label" parent="GameManager" unique_id=1272391342]
-offset_left = 2391.0
-offset_top = 74.0
-offset_right = 2524.0
-offset_bottom = 128.0
-theme_override_colors/font_color = Color(0.0142752165, 0.014275218, 0.014275218, 1)
+[node name="HUD" type="CanvasLayer" parent="GameManager"]
+
+[node name="ScoreLabel" type="Label" parent="GameManager/HUD"]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 360.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.09, 0.16, 1)
+theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("2_gee14")
-text = "You collected X coins"
+theme_override_font_sizes/font_size = 16
+text = "Kolikot: 0 / 0"
+
+[node name="VictoryLayer" type="CanvasLayer" parent="GameManager"]
+layer = 20
+visible = false
+
+[node name="Dim" type="ColorRect" parent="GameManager/VictoryLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.04, 0.07, 0.14, 0.72)
+
+[node name="Center" type="CenterContainer" parent="GameManager/VictoryLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VictoryPanel" type="PanelContainer" parent="GameManager/VictoryLayer/Center"]
+custom_minimum_size = Vector2(520, 280)
+theme_override_styles/panel = SubResource("StyleBoxFlat_win")
+
+[node name="Margin" type="MarginContainer" parent="GameManager/VictoryLayer/Center/VictoryPanel"]
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="GameManager/VictoryLayer/Center/VictoryPanel/Margin"]
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Title" type="Label" parent="GameManager/VictoryLayer/Center/VictoryPanel/Margin/VBox"]
+theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
+theme_override_fonts/font = ExtResource("2_gee14")
+theme_override_font_sizes/font_size = 36
+text = "VOITIT!"
 horizontal_alignment = 1
-autowrap_mode = 2
+
+[node name="Detail" type="Label" parent="GameManager/VictoryLayer/Center/VictoryPanel/Margin/VBox"]
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_gee14")
+theme_override_font_sizes/font_size = 16
+text = "Pääsit maaliin."
+horizontal_alignment = 1
+
+[node name="Coins" type="Label" parent="GameManager/VictoryLayer/Center/VictoryPanel/Margin/VBox"]
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_gee14")
+theme_override_font_sizes/font_size = 16
+text = "Keräsit 0 / 0 kolikkoa."
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="GameManager/VictoryLayer/Center/VictoryPanel/Margin/VBox"]
+theme_override_colors/font_color = Color(0.78, 0.86, 0.96, 1)
+theme_override_fonts/font = ExtResource("2_gee14")
+theme_override_font_sizes/font_size = 14
+text = "Välilyönti: pelaa uudelleen\nEsc: alkuvalikko"
+horizontal_alignment = 1
+
+[node name="WinSound" type="AudioStreamPlayer" parent="GameManager"]
+stream = ExtResource("9_win")
+bus = &"SFX"
 
 [node name="TileMap" type="TileMap" parent="." unique_id=146389102]
 tile_set = SubResource("TileSet_4ppgg")
@@ -397,9 +482,21 @@ position = Vector2(402, 48)
 [node name="Slime5" parent="." unique_id=1944705305 instance=ExtResource("6_p57ef")]
 position = Vector2(694, 160)
 
+[node name="PurpleSlime" parent="." instance=ExtResource("7_purple")]
+position = Vector2(872, 120)
+
+[node name="PurpleSlime2" parent="." instance=ExtResource("7_purple")]
+position = Vector2(1088, 120)
+
+[node name="Goal" parent="." instance=ExtResource("8_goal")]
+position = Vector2(2472, 144)
+
 [node name="Label2" type="Label" parent="." unique_id=1961070178]
 offset_left = -48.0
-offset_top = 82.0
-offset_right = 66.0
+offset_top = 78.0
+offset_right = 150.0
 offset_bottom = 110.0
-text = "Space to jump."
+theme_override_colors/font_color = Color(0.08, 0.08, 0.1, 1)
+theme_override_fonts/font = ExtResource("2_gee14")
+theme_override_font_sizes/font_size = 8
+text = "Hyppy: välilyönti"
