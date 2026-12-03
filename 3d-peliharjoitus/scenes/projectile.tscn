@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cdkydnc7gf4mr"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_4ppgg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yqjtg"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_11jbj"]
+
+[node name="Projecttile" type="RigidBody3D" unique_id=687350235]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1073220685]
+mesh = SubResource("SphereMesh_4ppgg")
+surface_material_override/0 = SubResource("StandardMaterial3D_yqjtg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2027923145]
+shape = SubResource("SphereShape3D_11jbj")
