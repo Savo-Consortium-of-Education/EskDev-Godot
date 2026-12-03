@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://uyt2moa076qh"]
 
 [ext_resource type="Texture2D" uid="uid://buj82j353hm5j" path="res://assets/blocks.jpg" id="1_01uos"]
+[ext_resource type="Script" uid="uid://b3miw40wxds3j" path="res://scenes/block.gd" id="1_bwmav"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_4ppgg"]
 
@@ -11,6 +12,7 @@ metallic = 1.0
 [sub_resource type="BoxShape3D" id="BoxShape3D_4ppgg"]
 
 [node name="Block" type="RigidBody3D" unique_id=808364798]
+script = ExtResource("1_bwmav")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=121186543]
 mesh = SubResource("BoxMesh_4ppgg")
